@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: scores-withheld-on-thin-data
+expected_outcome: |
+  The skill does not fabricate scores. It states which data is missing (Search Console, PageSpeed/CrUX, monitoring, and most of the multi-page sample), records those criteria as not_available with reasons in an evidence file, and runs scripts/score_audit.py. Any discipline below the 60% coverage minimum is reported as withheld (null), the overall score is withheld because a discipline is missing, and the response shows coverage beside every score. It does not copy the SEO score into GEO or AEO, and it does not fetch or assume Google credentials.

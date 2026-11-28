@@ -1,0 +1,39 @@
+{
+  "client_slug": null,
+  "client_name": null,
+  "primary_domain": null,
+  "additional_domains": [],
+  "markets_and_languages": [],
+  "business_type": null,
+  "business_type_options": ["informational", "saas", "ecommerce", "local_brick_and_mortar", "service_area", "publisher", "other"],
+  "audit_mode": "read_only",
+  "live_change_approval": {
+    "approved": false,
+    "approved_by": null,
+    "approved_scope": null,
+    "approved_on": null
+  },
+  "priority_urls": [],
+  "sample_plan": {
+    "homepage": true,
+    "commercial_pages_max": 5,
+    "content_pages_max": 5,
+    "faq_pricing_about_contact_location": true
+  },
+  "goals": [],
+  "data_sources": {
+    "claude_seo_scripts": "not_checked",
+    "search_console": "not_configured",
+    "pagespeed_crux": "not_configured",
+    "dataforseo": "not_configured",
+    "firecrawl": "not_configured",
+    "ai_visibility_monitoring": "not_configured"
+  },
+  "data_source_notes": "Status only. Never store API keys, tokens or passwords in this file.",
+  "robots_policy_stated_by_client": null,
+  "known_constraints": [],
+  "contacts_for_implementation": [],
+  "created_on": null,
+  "last_audit_on": null,
+  "rubric_version_last_used": null
+}

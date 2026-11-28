@@ -1,0 +1,274 @@
+{
+  "rubric_version": "1.1.0",
+  "rubric_date": "2026-11-28",
+  "note": "Source of truth for criterion IDs, weights, evidence requirements and fraction rules. Weights are unchanged from 1.0.0 so historical scores reproduce. Changes in 1.1.0: AEO-02 uses question-coverage tiers instead of an automatic 0.5 cap; fraction rules are objective functions in scripts/score_audit.py; judgment-based fractions must cite a documented anchor.",
+  "allowed_fractions": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "overall_weights": {
+    "SEO": 40,
+    "GEO": 30,
+    "AEO": 30
+  },
+  "min_coverage_for_score": 0.6,
+  "provisional_below_coverage": 0.8,
+  "criteria": [
+    {
+      "id": "SEO-01",
+      "discipline": "SEO",
+      "name": "Crawlability and robots rules",
+      "weight": 12,
+      "evidence_required": "robots.txt saved; sitemap reference checked; key URLs tested against rules"
+    },
+    {
+      "id": "SEO-02",
+      "discipline": "SEO",
+      "name": "Indexability and canonicals",
+      "weight": 12,
+      "evidence_required": "Status, canonical, meta robots and X-Robots-Tag for each sampled URL"
+    },
+    {
+      "id": "SEO-03",
+      "discipline": "SEO",
+      "name": "Titles and meta descriptions",
+      "weight": 8,
+      "evidence_required": "Parsed title and description per URL; duplicate counts"
+    },
+    {
+      "id": "SEO-04",
+      "discipline": "SEO",
+      "name": "Heading structure and on-page relevance",
+      "weight": 8,
+      "evidence_required": "H1/H2 per URL from parse output"
+    },
+    {
+      "id": "SEO-05",
+      "discipline": "SEO",
+      "name": "Content quality and E-E-A-T",
+      "weight": 12,
+      "evidence_required": "seo-content output or equivalent review; author, sourcing and depth noted per sampled page"
+    },
+    {
+      "id": "SEO-06",
+      "discipline": "SEO",
+      "name": "Internal linking and architecture",
+      "weight": 8,
+      "evidence_required": "Internal link samples; orphan check from sitemap versus links"
+    },
+    {
+      "id": "SEO-07",
+      "discipline": "SEO",
+      "name": "Structured data validity",
+      "weight": 10,
+      "evidence_required": "Parsed JSON-LD per URL; validation output or manual check against current Google documentation"
+    },
+    {
+      "id": "SEO-08",
+      "discipline": "SEO",
+      "name": "Core Web Vitals",
+      "weight": 10,
+      "evidence_required": "CrUX field data (URL or origin) or lab data; lab-only evidence is potential and capped at 0.5"
+    },
+    {
+      "id": "SEO-09",
+      "discipline": "SEO",
+      "name": "Mobile rendering and content parity",
+      "weight": 10,
+      "evidence_required": "Viewport meta; raw versus rendered text comparison"
+    },
+    {
+      "id": "SEO-10",
+      "discipline": "SEO",
+      "name": "Images and alternative text",
+      "weight": 10,
+      "evidence_required": "Image count and alt text per sampled URL"
+    },
+    {
+      "id": "GEO-01",
+      "discipline": "GEO",
+      "name": "AI crawler access policy",
+      "weight": 15,
+      "evidence_required": "robots.txt rules for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Googlebot, Google-Extended; client's stated policy"
+    },
+    {
+      "id": "GEO-02",
+      "discipline": "GEO",
+      "name": "Primary content accessible to AI crawlers",
+      "weight": 15,
+      "evidence_required": "Raw versus rendered text per sampled URL"
+    },
+    {
+      "id": "GEO-03",
+      "discipline": "GEO",
+      "name": "Passage citability",
+      "weight": 15,
+      "evidence_required": "Sample of about 10 passages with quoted text, judged for self-containment, specificity and sourcing"
+    },
+    {
+      "id": "GEO-04",
+      "discipline": "GEO",
+      "name": "Entity and brand-mention signals",
+      "weight": 10,
+      "evidence_required": "On-site Organization/Person markup with sameAs; off-site mentions need supplied external data"
+    },
+    {
+      "id": "GEO-05",
+      "discipline": "GEO",
+      "name": "Authorship, dates and freshness",
+      "weight": 10,
+      "evidence_required": "Author and date fields per sampled article; visible update dates"
+    },
+    {
+      "id": "GEO-06",
+      "discipline": "GEO",
+      "name": "Original data and primary-source citation",
+      "weight": 10,
+      "evidence_required": "Count of original data or first-hand examples; outbound citations to primary sources"
+    },
+    {
+      "id": "GEO-07",
+      "discipline": "GEO",
+      "name": "llms.txt and machine-readable guidance",
+      "weight": 5,
+      "evidence_required": "llms.txt presence and validity; low weight because Google does not state AI features use it"
+    },
+    {
+      "id": "GEO-08",
+      "discipline": "GEO",
+      "name": "Text alternatives for media",
+      "weight": 5,
+      "evidence_required": "Transcripts or captions for video and audio; alt text for key images"
+    },
+    {
+      "id": "GEO-09",
+      "discipline": "GEO",
+      "name": "Snippet controls on answer surfaces",
+      "weight": 10,
+      "evidence_required": "Meta robots and X-Robots-Tag for nosnippet, max-snippet, noarchive and data-nosnippet"
+    },
+    {
+      "id": "GEO-10",
+      "discipline": "GEO",
+      "name": "AI visibility measurement",
+      "weight": 5,
+      "evidence_required": "Monitoring data from an external tool showing citations or mentions with a documented method"
+    },
+    {
+      "id": "AEO-01",
+      "discipline": "AEO",
+      "name": "Direct-answer blocks",
+      "weight": 20,
+      "evidence_required": "aeo_extract direct_answers plus manual check of the first sentence"
+    },
+    {
+      "id": "AEO-02",
+      "discipline": "AEO",
+      "name": "Question-based headings and coverage",
+      "weight": 14,
+      "evidence_required": "Question-coverage measured against a documented question source (tier T1 external demand source, T2 client-provided list, T3 site-internal set). Search-demand validation is recorded separately; its absence is disclosed and does not change the coverage fraction. T3-only coverage is capped at 0.75 by rule SR-QUESTION-COVERAGE."
+    },
+    {
+      "id": "AEO-03",
+      "discipline": "AEO",
+      "name": "FAQ structure and markup",
+      "weight": 8,
+      "evidence_required": "FAQ signals, visible FAQ, and match between markup and visible content"
+    },
+    {
+      "id": "AEO-04",
+      "discipline": "AEO",
+      "name": "Snippet-ready formats",
+      "weight": 12,
+      "evidence_required": "lists, tables and definition_patterns; judgment of fit to query type"
+    },
+    {
+      "id": "AEO-05",
+      "discipline": "AEO",
+      "name": "Entity clarity",
+      "weight": 10,
+      "evidence_required": "Organization/Person markup, sameAs targets, name consistency"
+    },
+    {
+      "id": "AEO-06",
+      "discipline": "AEO",
+      "name": "Voice and conversational readiness",
+      "weight": 10,
+      "evidence_required": "Direct-answer word counts; question phrasing; practical facts in text"
+    },
+    {
+      "id": "AEO-07",
+      "discipline": "AEO",
+      "name": "Answer extraction and citation readiness",
+      "weight": 10,
+      "evidence_required": "dates, outbound citations, numeric claims and manual self-containment check"
+    },
+    {
+      "id": "AEO-08",
+      "discipline": "AEO",
+      "name": "Answer accessibility in HTML",
+      "weight": 10,
+      "evidence_required": "hidden_content signals; raw versus rendered text"
+    },
+    {
+      "id": "AEO-09",
+      "discipline": "AEO",
+      "name": "Local and transactional answers",
+      "weight": 6,
+      "evidence_required": "Practical facts in text; applicability decided from business type"
+    }
+  ],
+  "fraction_rules": {
+    "SR-DEFECT-SHARE": {
+      "inputs": [
+        "defective",
+        "total",
+        "priority_defect"
+      ],
+      "rule": "share s=defective/total: 0 defects->1; s<=10%->0.75; s<=25%->0.5; s<=50%->0.25; else 0. If priority_defect (URL in sitemap, navigation, or a primary service page) and defects>0 -> min(result,0.5)."
+    },
+    "SR-ANSWER-SHORT": {
+      "inputs": [
+        "short",
+        "total"
+      ],
+      "rule": "share of answers <=60 words: >=80%->1; >=60%->0.75; >=40%->0.5; else 0.25. total must be >0."
+    },
+    "SR-LAB-CWV": {
+      "inputs": [
+        "lcp_ms_max",
+        "cls_max",
+        "field_available",
+        "field_lcp_p75_ms",
+        "field_cls_p75"
+      ],
+      "rule": "Field available: LCP p75<=2500 and CLS p75<=0.1 ->1; LCP<=4000 and CLS<=0.25 ->0.5; else 0. Lab only: LCP<=2500 and CLS<=0.1 (all runs) ->0.5 (lab cap); LCP<=4000 and CLS<=0.25 ->0.25; else 0."
+    },
+    "SR-CITABILITY-HEUR": {
+      "inputs": [
+        "avg_score",
+        "blocks"
+      ],
+      "rule": "Block-weighted average heuristic score across sampled blocks (blocks>=3): >=70->1; >=55->0.75; >=40->0.5; else 0.25. Always potential evidence."
+    },
+    "SR-QUESTION-COVERAGE": {
+      "inputs": [
+        "coverage",
+        "source_tier",
+        "documented_sources",
+        "demand_validated",
+        "demand_disclosure"
+      ],
+      "rule": "coverage band: >=0.8->1; >=0.6->0.75; >=0.4->0.5; else 0.25. Tier T3 (site-internal set only) -> min(band,0.75). Tier T1/T2 -> band. demand_validated=false requires a non-empty demand_disclosure; it does not change the fraction."
+    },
+    "MANUAL-ANCHOR": {
+      "inputs": [
+        "anchor"
+      ],
+      "rule": "Judgment fraction equal to one documented anchor (1, 0.75, 0.5, 0.25, 0). The reason must explain how the evidence matches the anchor. Allowed for criteria without a numeric rule."
+    }
+  }
+}
